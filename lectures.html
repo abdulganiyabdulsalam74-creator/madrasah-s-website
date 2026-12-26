@@ -17,12 +17,15 @@
         </div>
 
         <header class="lectures-heading">
-            <div>
-                <p class="lectures-eyebrow">LEARNING LIBRARY</p>
+            <div class="lectures-heading-copy">
+                <p class="lectures-eyebrow"><span></span> LEARNING LIBRARY</p>
                 <h1 id="categoryTitle">Lecture Sessions</h1>
                 <p id="categoryDescription" class="lectures-description"></p>
             </div>
-            <p class="lectures-note">Recorded lessons<br>for every learner</p>
+            <div class="lectures-count" aria-label="Number of available lectures">
+                <strong id="lectureCount">0</strong>
+                <span>Lectures</span>
+            </div>
         </header>
 
         <section id="videosContainer" class="videos-container" aria-label="Lecture videos" aria-live="polite">
@@ -35,7 +38,6 @@
         import { loadVideos } from './js/videos.js';
 
         const params = new URLSearchParams(window.location.search);
-        console.log('params is ' + params);
         const requestedCategory = params.get('category') || params.get('videoId');
         const category = requestedCategory === 'quran-tafseer' ? 'tafseer' : requestedCategory;
 

@@ -57,37 +57,59 @@ export async function loadVideos(category) {
 
     container.innerHTML = "";
 
+    const lectureCount = document.getElementById("lectureCount");
+    if (lectureCount) {
+        lectureCount.textContent = videos.length;
+    }
+
     if (videos.length === 0) {
         container.innerHTML = '<p class="videos-state">No videos available in this category.</p>';
         return;
     }
 
-    videos.forEach(video => {
+    videos.forEach((video, index) => {
 
-        const videoCard = document.createElement("div");
+        const videoCard = document.createElement("article");
         videoCard.className = "video-card";
+        videoCard.style.setProperty("--card-index", index);
+
+        const cardHeader = document.createElement("header");
+        cardHeader.className = "video-card-header";
+
+        const number = document.createElement("span");
+        number.className = "video-number";
+        number.textContent = String(index + 1).padStart(2, "0");
 
         const title = document.createElement("h3");
         title.textContent = video.title || "Untitled video";
 
+        cardHeader.appendChild(number);
+        cardHeader.appendChild(title);
+
         const description = document.createElement("p");
-        description.textContent = video.description || "";
+        description.className = "video-description";
+        description.textContent = video.description || "A recorded session from Al-Abroor Madrasah.";
+
+        const media = document.createElement("div");
+        media.className = "video-media";
+
+        const mediaLabel = document.createElement("span");
+        mediaLabel.className = "video-media-label";
+        mediaLabel.textContent = "WATCH SESSION";
 
         const iframe = document.createElement("iframe");
-
-        iframe.src =
-            `https://drive.google.com/file/d/${encodeURIComponent(video.driveFileId)}/preview`;
-
-        iframe.width = "100%";
-        iframe.height = "250";
-        iframe.allow = "autoplay";
+        iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(video.driveFileId)}/preview`;
+        iframe.allow = "autoplay; fullscreen";
         iframe.allowFullscreen = true;
         iframe.loading = "lazy";
         iframe.title = video.title || "Video player";
 
-        videoCard.appendChild(title);
+        media.appendChild(mediaLabel);
+        media.appendChild(iframe);
+
+        videoCard.appendChild(cardHeader);
         videoCard.appendChild(description);
-        videoCard.appendChild(iframe);
+        videoCard.appendChild(media);
 
         container.appendChild(videoCard);
 
