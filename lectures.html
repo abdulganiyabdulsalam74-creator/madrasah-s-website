@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lecture Videos | Al-Abroor Madrasah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="lectures-page">
+        <div class="lectures-topbar">
+            <a class="lectures-back" href="lecture-sessions.html">Back to lecture sessions</a>
+            <span class="lectures-brand">AL-ABROOR MADRASAH</span>
+        </div>
+
+        <header class="lectures-heading">
+            <div>
+                <p class="lectures-eyebrow">LEARNING LIBRARY</p>
+                <h1 id="categoryTitle">Lecture Sessions</h1>
+                <p id="categoryDescription" class="lectures-description"></p>
+            </div>
+            <p class="lectures-note">Recorded lessons<br>for every learner</p>
+        </header>
+
+        <section id="videosContainer" class="videos-container" aria-label="Lecture videos" aria-live="polite">
+            <p class="videos-state">Loading videos...</p>
+        </section>
+    </main>
+
+    <script type="module">
+
+        import { loadVideos } from './js/videos.js';
+
+        const params = new URLSearchParams(window.location.search);
+        console.log('params is ' + params);
+        const requestedCategory = params.get('category') || params.get('videoId');
+        const category = requestedCategory === 'quran-tafseer' ? 'tafseer' : requestedCategory;
+
+        const categoryTitles = {
+            jumuah: 'Jumuah Prayer & Sermon',
+            tafseer: 'Quran Tafseer',
+            halqoh: 'Halqoh Sessions'
+        };
+
+        const categoryDescriptions = {
+            jumuah: 'Weekly sermons and reflections from Al-Abroor Madrasah.',
+            tafseer: 'Explore Quranic meanings, context, and guidance.',
+            halqoh: 'Study-circle recordings focused on faith and daily practice.'
+        };
+
+        document.getElementById('categoryTitle').textContent =
+            categoryTitles[category] || 'Lecture Sessions';
+        document.getElementById('categoryDescription').textContent =
+            categoryDescriptions[category] || 'Recorded lessons and study circles from our learning community.';
+
+        if (category) {
+            loadVideos(category);
+        } else {
+            document.getElementById('videosContainer').innerHTML =
+                '<p class="videos-state">Please select a lecture category.</p>';
+        }
+
+    </script>
+
+</body>
+</html>
